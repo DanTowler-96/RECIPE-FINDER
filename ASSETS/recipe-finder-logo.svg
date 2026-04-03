@@ -1,0 +1,24 @@
+<svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Magnifying glass circle -->
+  <circle cx="240" cy="220" r="110" fill="none" stroke="#4a9eff" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Fork tines inside the lens -->
+  <line x1="212" y1="172" x2="212" y2="212" stroke="#7bbfff" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="230" y1="172" x2="230" y2="212" stroke="#7bbfff" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="248" y1="172" x2="248" y2="212" stroke="#7bbfff" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Fork neck -->
+  <line x1="230" y1="212" x2="230" y2="265" stroke="#7bbfff" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Spoon inside the lens -->
+  <ellipse cx="276" cy="196" rx="15" ry="21" fill="none" stroke="#c8e0ff" stroke-width="7"/>
+  <line x1="276" y1="217" x2="276" y2="265" stroke="#c8e0ff" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Magnifying glass handle -->
+  <line x1="325" y1="305" x2="376" y2="356" stroke="#4a9eff" stroke-width="19" stroke-linecap="round"/>
+
+  <!-- Subtle shine arc on lens -->
+  <path d="M155 185 A95 95 0 0 1 222 130" fill="none" stroke="#7bbfff" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+
+</svg>

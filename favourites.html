@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  favourites.html - Saved favourites page
+  Sections: hero, clear-all action bar, favourites grid, recipe modal
+  JS:       JS/favourites.js (ES module) - imports from api.js and ui.js
+  CSS:      CSS/styles.css (shared)
+-->  
+  <head>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <link rel="icon" href="./ASSETS/favicon-16x16.png" type="image/png">
+    <title>Saved Favourites | Recipe Finder</title>
+  </head>
+
+  <body>
+    <header>
+      <div class="container site-header">
+        <h1><a href="./index.html">
+          <img src="./ASSETS/recipe-finder-logo.svg" alt="recipe finder logo" width="60" height="60">
+          Recipe Finder
+        </a></h1>
+
+        <nav class="header-actions" aria-label="Primary">
+          <a class="text-link" href="./index.html">Back to Search</a>
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+      </div>  
+    </header>  
+    
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Saved Recipes</p>
+        <h2>Your Favourites</h2>
+        <p class="hero-copy">
+          Come back to the recipes you've saved and remove any you no longer want to keep.
+        </p>
+      </section>
+
+      <!-- The clear-all button is hidden on load if there are no saved favourites. favourites.js shows/hides it based on localStorage state -->
+      <section class="top-actions favourites-actions">
+        <a class="text-link" href="./index.html">Discover more recipes</a>
+        <button id="clear-favourites" type="button">Clear All Favourites</button>
+      </section>  
+
+      <div id="loading" class="status-message hidden">Loading favourites...</div>
+      <div id="error" class="status-message hidden" role="alert"></div>
+
+      <!-- aria-labelledby links this section to its visually-hidden h3, giving screen readers a labelled region for the cards grid -->
+      <section aria-labelledby="favourites-heading">
+        <!-- Visually hidden heading, provides a labelled landmark for screen readers -->
+        <h3 id="favourites-heading" class="visually-hidden">Saved Recipes</h3>
+        <!-- Cards injected here by renderRecipes() in ui.js with showRemoveButton:true and showSavedBadge:false, different options to the search page -->
+        <div id="favourites-list"></div>
+      </section>
+    </main>  
+
+    <!--
+      Recipe modal: hidden by default via .hidden class. ui.js openModal() removes .hidden and adds body.modal-open to lock page scroll
+      role="dialog" aria-modal="true" modal-title set inside #modal-body when recipe is rendered
+      Closed by: close button, clicking backdrop, escape key ( all wired un ui.js setupModalClose() )
+    -->
+    <div id="recipe-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn" type="button" aria-label="Close recipe details">Close</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Shown after scrolling 400px down. Wired by ui.js setupBackToTop() -->
+    <button id="back-to-top" class="hidden" type="button" aria-label="Back to top">↑</button>
+
+    <!-- type="module" enables ES module imports/exports. Also defers execution automatically -->
+    <script type="module" src="./JS/favourites.js"></script>
+  </body>
+</html>
